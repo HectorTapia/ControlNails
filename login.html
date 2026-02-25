@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Jennyh's Nails & Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background-color: #f9f9f9; }
+        .auth-container { max-width: 450px; width: 100%; background-color: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .tab-buttons { display: flex; margin-bottom: 25px; border-bottom: 2px solid #eee; }
+        .tab-button { flex-grow: 1; padding: 15px; text-align: center; background: none; border: none; cursor: pointer; font-size: 1.1em; color: #aaa; font-weight: 500; transition: color 0.2s ease; }
+        .tab-button.active { color: var(--header-color); border-bottom: 2px solid var(--header-color); }
+        #register-form { display: none; }
+        .form-group textarea { height: 100px; resize: vertical; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="tab-buttons">
+            <button class="tab-button active" id="show-login">Iniciar Sesión</button>
+            <button class="tab-button" id="show-register">Crear Cuenta</button>
+        </div>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <form id="login-form">
+            <h2>Bienvenida de Nuevo</h2>
+            <div class="form-group"><label for="login-telefono">Tu Número de Teléfono (WhatsApp):</label><input type="tel" id="login-telefono" required></div>
+            <div class="form-group"><label for="login-password">Contraseña:</label><input type="password" id="login-password" required></div>
+            <button type="submit" class="submit-btn">Entrar</button>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="register-form">
+            <h2>Crea tu Cuenta de Manicurista</h2>
+            <div class="form-group"><label for="register-salon">Nombre de tu Salón o Marca:</label><input type="text" id="register-salon" required></div>
+            <div class="form-group"><label for="register-nombre">Tu Nombre:</label><input type="text" id="register-nombre" required></div>
+            <div class="form-group"><label for="register-telefono">Tu Teléfono (será tu usuario):</label><input type="tel" id="register-telefono" required></div>
+            <div class="form-group"><label for="register-password">Crea una Contraseña:</label><input type="password" id="register-password" required></div>
+            <div class="form-group">
+                <label for="register-instrucciones">Instrucciones de Pago para tus Clientes:</label>
+                <textarea id="register-instrucciones" placeholder="Ej: Por favor, transfiere a la cuenta BBVA 123456789 con Nombre Fulo de tal. No olvides enviar el comprobante." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Registrarme</button>
+        </form>
+
+        <p id="error-message" style="color: red; margin-top: 15px; text-align: center;"></p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

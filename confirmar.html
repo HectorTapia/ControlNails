@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de Cita - Jennyh's Nails & Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-card" class="main-card">
+
+            <!-- Vista de Carga -->
+            <div id="loading-view">
+                <div class="loader"></div>
+                <p>Cargando los detalles de tu cita...</p>
+            </div>
+
+            <!-- Vista de Decisión -->
+            <div id="decision-view" style="display: none;">
+                <h2>Hola, <span id="cliente-nombre"></span></h2>
+                <p>Confirma los detalles de tu cita en <strong><span id="salon-nombre"></span></strong></p>
+                <div class="cita-details">
+                    <p><strong>Servicios:</strong> <span id="servicios-cita"></span></p>
+                    <p><strong>Total a Pagar:</strong> <span id="total-cita"></span></p>
+                </div>
+                <p class="confirmation-question">¿Confirmas tu asistencia?</p>
+                <div class="button-group">
+                    <button id="confirm-btn" class="btn btn-confirm">Sí, confirmo mi cita</button>
+                    <button id="cancel-btn" class="btn btn-cancel">No, necesito cancelar</button>
+                </div>
+            </div>
+
+            <!-- Vista para Instrucción de Envío de Comprobante -->
+            <div id="payment-instruction-view" style="display: none;">
+                <h2>¡Cita Confirmada!</h2>
+                <p>Para asegurar tu lugar, el siguiente y último paso es realizar el pago.</p>
+                <p><strong>Instrucciones de Pago:</strong></p>
+                <p id="instrucciones-pago" style="background-color: #f0f0f0; padding: 10px; border-radius: 5px;"></p>
+                <hr style="margin: 20px 0;">
+                <p class="final-step">Por favor, envía una <strong>captura de pantalla de tu transferencia por WhatsApp</strong> al número desde el cual recibiste este enlace de confirmación.</p>
+                <button id="comprobante-enviado-btn" class="btn btn-confirm">✅ Ya envié mi comprobante por WhatsApp</button>
+            </div>
+
+            <!-- Vista de Estado Final -->
+            <div id="status-view" style="display: none;">
+                <h2 id="status-header"></h2>
+                <p id="status-message"></p>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="confirmar.js"></script>
+</body>
+</html>

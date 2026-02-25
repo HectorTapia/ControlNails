@@ -3,27 +3,34 @@
 { pkgs, ... }: {
   # Which nixpkgs channel to use.
   channel = "stable-23.11"; # or "unstable"
+
   # Use https://search.nixos.org/packages to find packages
   packages = [
-    pkgs.zulu17
-    pkgs.maven
+    pkgs.python3
   ];
+
   # Sets environment variables in the workspace
   env = {};
-  idx = {
-    # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
-    extensions = [
-      "vscjava.vscode-java-pack"
-      "google.gemini-cli-vscode-ide-companion"
-    ];
-    workspace = {
-      # Runs when a workspace is first created with this `dev.nix` file
-      onCreate = {
-        install = "mvn clean install";
-      };
-      # Runs when a workspace is (re)started
-      onStart = {
-        run-server = "PORT=3000 mvn spring-boot:run";
+
+  # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
+  idx.extensions = [
+    "google.gemini-cli-vscode-ide-companion"
+  ];
+
+  # Enable previews and customize configuration based on documentation
+  idx.previews = {
+    enable = true;
+    previews = {
+      web = {
+        # The command should be a list of strings with commas.
+        # Use $PORT which is provided by the environment.
+        command = [
+          "python3"
+          "-m"
+          "http.server"
+          "$PORT"
+        ];
+        manager = "web";
       };
     };
   };

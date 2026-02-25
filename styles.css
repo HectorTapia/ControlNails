@@ -1,0 +1,250 @@
+:root {
+    --primary-bg: #FFF0F5; /* Un rosa muy pálido, como el de fondo */
+    --secondary-bg: #FFFFFF; /* Blanco para las tarjetas y secciones principales */
+    --accent-color: #FFB6C1; /* Rosa claro para detalles y hover */
+    --text-color: #333333; /* Un gris oscuro para el texto principal */
+    --header-color: #DE3163; /* Un rosa más intenso para encabezados y botones importantes */
+    --glam-font: 'Brush Script MT', 'Brush Script Std', 'cursive'; /* Una fuente más elegante para el logo */
+    --border-radius: 10px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.section {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+h1, h2 {
+    color: var(--header-color);
+}
+
+h2 {
+    font-size: 1.5em;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+}
+
+/* ----- ESTILOS PARA LA CALCULADORA ----- */
+
+#decoracion-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.decor-card {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    border: 2px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.decor-card:hover {
+    border-color: var(--accent-color);
+}
+
+.decor-card.selected {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--header-color);
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.option-group, .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.option-group label, .checkbox-group label {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    border: 2px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-group label:hover, .checkbox-group label:hover {
+    border-color: var(--accent-color);
+}
+
+.radio-group input[type="radio"]:checked + label, 
+input[type="radio"]:checked + label {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--header-color);
+}
+
+.total-section {
+    text-align: right;
+}
+
+.agendar-btn {
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.agendar-btn:hover { transform: scale(1.05); }
+
+#total-price { font-weight: bold; }
+
+/* ----- ESTILOS PARA EL PANEL DE ADMIN ----- */
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#logout-btn {
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+thead {
+    background-color: #f2f2f2;
+}
+
+/* ----- ESTILOS PARA EL LOGIN (auth.js) ----- */
+
+.auth-container {
+    max-width: 400px;
+    width: 100%;
+    padding: 20px;
+    margin: auto;
+}
+
+.form-container {
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-container header h1 {
+    font-family: var(--glam-font);
+    color: var(--header-color);
+    font-size: 3em;
+    margin: 0;
+}
+
+.form-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.form-toggle button {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    color: #aaa;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.form-toggle button.active {
+    color: var(--header-color);
+    border-bottom-color: var(--header-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+}
+
+#register-form {
+    display: none;
+}
+
+.submit-btn {
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: block;
+    width: 100%;
+}
+
+#error-message {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 1.2em; /* Para que no salte el layout */
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Citas - Jennyh's Nails & Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #app-loader { display: flex; justify-content: center; align-items: center; height: 80vh; flex-direction: column; }
+        .calculator-section { margin-top: 25px; border-top: 2px solid #f0f0f0; padding-top: 20px; }
+        .calculator-section h3 { margin-top: 0; margin-bottom: 15px; color: var(--header-color); }
+        .option-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-item { display: flex; justify-content: space-between; align-items: center; } 
+        .option-item label { display: flex; align-items: center; gap: 10px; } 
+        .decoration-grid, .other-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .decoration-item, .other-item { background-color: #fafafa; padding: 10px; border-radius: 5px; border: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between; }
+        .decoration-item-info label, .other-item-info label { font-weight: bold; display: block; margin-bottom: 5px; }
+        .decoration-item-info .price-per-nail, .other-item-info .price-per-nail { font-size: 0.9em; color: #666; margin-bottom: 8px; }
+        .quantity-selector { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .quantity-btn { background-color: #e0e0e0; color: #333; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 1.4em; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; line-height: 1; }
+        .quantity-btn:hover { background-color: var(--primary-color); color: white; }
+        .quantity-display { font-weight: bold; font-size: 1.1em; min-width: 20px; text-align: center; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: #fefefe; margin: 10% auto; padding: 25px; border: 1px solid #888; width: 90%; max-width: 550px; border-radius: 8px; position: relative; }
+        .close-btn { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .notification-buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .notification-buttons .submit-btn { width: 100%; text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="app-loader"><div class="loader"></div><p>Cargando...</p></div>
+    <div id="app-container" class="container" style="display: none;">
+        <header class="app-header">
+            <div id="salon-info"><h1 id="salon-name-header"></h1><p id="manicurista-name-header"></p></div>
+            <a href="admin.html" class="btn">Ir al Panel</a>
+        </header>
+        <div class="card">
+            <h2>Calculadora de Servicios</h2>
+            <form id="calculator-form">
+                <div class="calculator-section"><h3>1. Técnica Base</h3><div id="tecnica-container" class="option-group"></div></div>
+                <div id="largo-container" class="calculator-section" style="display: none;"><h3 id="largo-title"></h3><div id="largo-options" class="option-group"></div></div>
+                <div class="calculator-section"><h3>2. Decoraciones y Extras</h3><div id="decoraciones-container" class="decoration-grid"></div></div>
+                <div class="calculator-section"><h3>3. Otros Servicios</h3><div id="otros-servicios-container" class="other-services-grid"></div></div>
+                <hr style="margin-top: 30px;">
+                <div id="total-section"><p>Total: <span id="total-cost">$0.00</span></p></div>
+                <button type="button" id="schedule-btn" class="submit-btn" disabled>Agendar Cita</button>
+            </form>
+        </div>
+
+        <!-- Modal 1: Agendar Cita -->
+        <div id="schedule-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Agendar Cita</h2>
+                <form id="schedule-form">
+                    <p><strong>Servicios:</strong></p>
+                    <ul id="modal-servicios-list" style="margin-bottom: 20px;"></ul>
+                    <p><strong>Total:</strong> <span id="modal-total"></span></p>
+                    <div class="form-group"><label for="client-name">Nombre del Cliente:</label><input type="text" id="client-name" required></div>
+                    <div class="form-group"><label for="client-phone">Teléfono del Cliente (10 dígitos):</label><input type="tel" id="client-phone" required pattern="[0-9]{10}"></div>
+                    <div class="form-group"><label for="cita-date">Fecha:</label><input type="date" id="cita-date" required></div>
+                    <div class="form-group"><label for="cita-time">Hora:</label><select id="cita-time" required><option value="">Selecciona una fecha primero</option></select></div>
+                    <button type="submit" class="submit-btn">Confirmar y Notificar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal 2: Notificaciones -->
+        <div id="notification-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>¡Cita Pre-Agendada!</h2>
+                <p>La cita se guardó en tu calendario. Ahora, envía las notificaciones por WhatsApp.</p>
+                <div class="notification-buttons">
+                    <a id="notify-manicurist-btn" href="#" target="_blank" class="submit-btn">1. Notificar a Manicurista</a>
+                    <a id="notify-client-btn" href="#" target="_blank" class="submit-btn">2. Enviar Confirmación al Cliente</a>
+                </div>
+                 <button id="finish-process-btn" class="btn" style="margin-top: 20px; background-color: #6c757d;">Finalizar</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

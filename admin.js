@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    const firebaseConfig = { apiKey: "AIzaSyBpkR4rhFL0hVS_NRTeDCQj3Qsfmk71E8A", authDomain: "controlnails-62516005-33953.firebaseapp.com", projectId: "controlnails-62516005-33953", storageBucket: "controlnails-62516005-33953.appspot.com", messagingSenderId: "105921930245", appId: "1:105921930245:web:eeb775f0935e70cd89286c" };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
